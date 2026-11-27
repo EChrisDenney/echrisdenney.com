@@ -7,3 +7,4 @@ Chris is not a programmer. Explain changes in plain words and keep the site simp
 - Never invent facts about Chris's career, dates or numbers. Ask him.
 - Check every change at phone width (390 px) and desktop width (1280 px) before committing.
 - Don't change `CNAME`.
+- Domain, DNS and hosting details live in the private repository EChrisDenney/infrastructure (domains/echrisdenney.com.md). Check it before changing anything about the domain, and update it after.
