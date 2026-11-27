@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chris Denney</title>
+<meta name="description" content="Chris Denney: CTO of Worthington Assembly, VP of Production at CircuitHub, host of the Pick, Place, Podcast and author of OpenDFX.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain-spoken expert, calm and confident, like the OpenDFX book.
+   IDEA: the page is a finished circuit board; every part on it is something Chris works on.
+   PICTURE: a drawn assembly in solder-mask green; each part links to its section.
+   COLOUR and TYPE: OpenDFX palette (green #1e7a3e, charcoal, copper, silkscreen white); Atkinson Hyperlegible Next + Mono.
+   LAYOUT: charcoal hero with the board, then work, a career history like a build record, how I work, contact. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfbf9,#16191c);--panel:light-dark(#ffffff,#1f2327);--ink:light-dark(#1d2125,#e8eaed);--soft:light-dark(#4b535c,#aeb5bd);
+--line:light-dark(#dde1dc,#30363c);--green:light-dark(#1e7a3e,#4cb873);--greenbg:light-dark(#e3f2e7,#12301d);--copper:light-dark(#8a6a10,#d9b44a);
+--char:#262a2f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Atkinson Hyperlegible Next',system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:clip}
+a{color:var(--green);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--copper);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,4.2vw,46px);font-weight:800;letter-spacing:-.01em}
+h3{font-size:22px;font-weight:700}
+p{margin:0 0 1em;max-width:66ch}
+.mono{font-family:'Atkinson Hyperlegible Mono',ui-monospace,Menlo,monospace}
+
+/* nav */
+nav{background:var(--char);color:#e8eaed;border-bottom:1px solid #353a41}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:12px max(5vw,16px)}
+nav .me{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700;font-size:18px;margin-right:auto;min-height:44px}
+nav .links{display:flex;flex-wrap:wrap;gap:0 18px}
+nav .links a{color:#cfd4d9;text-decoration:none;font-size:16px;display:inline-flex;align-items:center;min-height:44px}
+nav .links a:hover{color:#fff}
+@media(min-width:900px){nav{position:sticky;top:0;z-index:5}}
+
+/* hero */
+.hero{background:var(--char);color:#e8eaed;padding-top:clamp(28px,4vw,56px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(40px,5.6vw,64px);font-weight:800;color:#fff;letter-spacing:-.015em}
+.hero .lede{font-size:clamp(18px,1.6vw,21px);color:#cfd4d9;margin:18px 0 26px}
+.roles{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:10px}
+.roles li{display:flex;gap:12px;align-items:baseline}
+.roles b{color:#fff}
+.roles span{color:#aab1b8}
+.dot{flex:none;width:10px;height:10px;border-radius:2px;background:#d9b44a;transform:translateY(-1px)}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:8px;font-weight:700;text-decoration:none;font-size:16px}
+.btn.p{background:#2f9a55;color:#fff}.btn.p:hover{background:#38ad61}
+.btn.s{border:1.5px solid #5b636c;color:#e8eaed}.btn.s:hover{border-color:#aab1b8}
+.board svg{width:100%;height:auto;display:block;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35))}
+.board .cu{fill:#d9b44a}
+.board .tr path{fill:none;stroke:#2a9452;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.board .hole circle{fill:#262a2f;stroke:#d9b44a;stroke-width:5}
+.board .ct{fill:#e8eaed;font:600 15px 'Atkinson Hyperlegible Mono',monospace;text-anchor:middle;letter-spacing:.04em}
+.board .cy{fill:#d9b44a;font:600 11px 'Atkinson Hyperlegible Mono',monospace;text-anchor:middle;letter-spacing:.06em}
+.board .sk{fill:#f2f2ef;font:600 14px 'Atkinson Hyperlegible Mono',monospace;letter-spacing:.05em}
+.board .sk.sm{font-size:11px;opacity:.85}
+.board a{cursor:pointer}
+.board a:hover rect[fill^="url"],.board a:focus rect[fill^="url"]{stroke:#d9b44a;stroke-width:2}
+.board figcaption{color:#aab1b8;font-size:14px;margin-top:12px;text-align:center}
+.pp{animation:place .55s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(var(--d)*.12s + .2s)}
+@keyframes place{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.pp{animation:none}html{scroll-behavior:auto}}
+.hero .wrap.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#353a41;border-top:1px solid #353a41;margin-top:clamp(36px,5vw,64px)}
+.stats div{background:var(--char);padding:22px max(2vw,12px)}
+.stats b{display:block;font-size:clamp(28px,3.4vw,40px);color:#fff;line-height:1.1;white-space:nowrap}
+.stats span{color:#aab1b8;font-size:15px}
+
+/* things I make */
+.make{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:36px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.card .art{height:150px;display:grid;place-items:center}
+.card .art svg{height:96px;width:auto}
+.card .body{padding:22px 24px 24px;display:flex;flex-direction:column;flex:1}
+.card .kind{color:var(--soft);font-size:15px;margin-bottom:6px}
+.card h3{margin-bottom:12px}
+.card p{font-size:16px}
+.card ul{margin:0 0 18px;padding-left:20px;font-size:16px}
+.card .go{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px 18px;font-weight:700}
+.card .go a{display:inline-flex;min-height:44px;align-items:center}
+.a1{background:#1e7a3e}.a2{background:#262a2f}.a3{background:light-dark(#eef1ec,#252a2f)}
+.id{font-family:'Atkinson Hyperlegible Mono',monospace;font-size:15px;background:var(--greenbg);color:var(--green);padding:1px 6px;border-radius:4px;white-space:nowrap}
+
+/* history */
+.hist{border-top:1px solid var(--line);margin-top:36px}
+.job{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:8px 40px;padding:30px 0;border-bottom:1px solid var(--line)}
+.job .when{font-family:'Atkinson Hyperlegible Mono',monospace;color:var(--copper);font-weight:600;font-size:16px;padding-top:4px;white-space:nowrap}
+.job h3 small{display:block;font-size:17px;font-weight:600;color:var(--soft);margin-top:6px}
+.job p{margin:12px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding:0;list-style:none}
+.chips li{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:4px 12px;font-size:15px}
+.nowb{margin-left:10px;font-size:13px;font-weight:700;vertical-align:4px;background:var(--greenbg);color:var(--green);padding:2px 8px;border-radius:999px}
+
+/* how I work */
+.how{background:#1e7a3e;color:#fff}
+.how .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);align-items:start}
+.how h2{color:#fff}
+.how p{font-size:19px;color:#e6f3ea}
+.how strong{color:#fff}
+
+/* contact + footer */
+.contact .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px}
+.contact .btns .btn.s{border-color:var(--line);color:var(--ink)}
+.contact .btns .btn.s:hover{border-color:var(--soft)}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px}
+footer .wrap{padding:22px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+
+@media(max-width:980px){.make{grid-template-columns:minmax(0,1fr)}.card{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr)}.card .art{height:auto;min-height:100%}}
+@media(max-width:860px){.hero .wrap,.how .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.hero .wrap.stats{grid-template-columns:minmax(0,1fr)}.card{display:flex}.card .art{height:120px;min-height:0}.job{grid-template-columns:minmax(0,1fr);padding:24px 0}.stats{grid-template-columns:minmax(0,1fr)}.stats div{display:flex;align-items:baseline;gap:14px}.stats b{font-size:28px}nav .links{gap:0 14px}}
+</style>
+</head>
+<body>
+<nav aria-label="Main"><div class="wrap">
+<a class="me" href="#top"><svg width="30" height="30" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="16" fill="#1e7a3e"/><path d="M46,26 A24,24 0 0 0 46,74 Z M54,26 A24,24 0 0 1 54,74 Z" fill="#d9b44a"/></svg>Chris Denney</a>
+<div class="links"><a href="#work">Work</a><a href="#opendfx">OpenDFX</a><a href="#podcast">Podcast</a><a href="#check-it-again">App</a><a href="#history">History</a><a href="#contact">Contact</a></div>
+</div></nav>
+
+<header class="hero band" id="top" style="padding-bottom:0"><div class="wrap">
+<div>
+<h1>I help get circuit boards into the world.</h1>
+<p class="lede">I've worked in electronics manufacturing since I was 16. Today I run the technology behind two factories, talk shop on a podcast, and write down what I've learned so engineers, and the AI tools that help them, can design boards that are easy to build.</p>
+<ul class="roles">
+<li><i class="dot"></i><div><b>CTO</b> <span>at Worthington Assembly</span></div></li>
+<li><i class="dot"></i><div><b>VP of Production</b> <span>at CircuitHub</span></div></li>
+<li><i class="dot"></i><div><b>Host</b> <span>of the Pick, Place, Podcast</span></div></li>
+<li><i class="dot"></i><div><b>Author</b> <span>of OpenDFX for Printed Circuit Boards</span></div></li>
+</ul>
+<div class="btns"><a class="btn p" href="#work">See what I make</a><a class="btn s" href="https://www.linkedin.com/in/echrisdenney/">LinkedIn</a></div>
+</div>
+<figure class="board" style="margin:0">
+<svg viewBox="0 0 640 430" role="img" aria-labelledby="bt">
+<title id="bt">A drawing of a circuit board. Each part on it is something Chris works on: Worthington Assembly, CircuitHub, the OpenDFX book, the Pick, Place, Podcast and the Check It Again app.</title>
+<defs><linearGradient id="mask" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#26904c"/><stop offset=".55" stop-color="#1e7a3e"/><stop offset="1" stop-color="#176632"/></linearGradient>
+<linearGradient id="ic" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#353a41"/><stop offset="1" stop-color="#1d2125"/></linearGradient></defs>
+<rect x="18" y="24" width="612" height="400" rx="18" fill="#000" opacity=".35"/>
+<rect x="10" y="12" width="612" height="400" rx="18" fill="url(#mask)"/>
+<rect x="11" y="13" width="610" height="398" rx="17" fill="none" stroke="#5fbf7f" stroke-opacity=".35"/>
+<g class="tr"><path d="M180 92 V54 H400 V92"/><path d="M262 140 H316"/><path d="M262 200 H300 V300 H316"/><path d="M454 150 H478 V190 H560 V226"/><path d="M385 220 V238"/><path d="M180 270 V330 H90"/><path d="M440 300 H470 V280 H504"/><path d="M120 92 V40 H600 V130"/><path d="M96 180 H52 V360 H300"/><path d="M560 160 V120"/></g>
+<g class="hole"><circle cx="40" cy="42" r="12"/><circle cx="592" cy="42" r="12"/><circle cx="40" cy="382" r="12"/><circle cx="592" cy="382" r="12"/></g>
+<g><circle cx="76" cy="62" r="9" fill="#176632"/><circle cx="76" cy="62" r="4" class="cu"/><circle cx="560" cy="386" r="9" fill="#176632"/><circle cx="560" cy="386" r="4" class="cu"/></g>
+<g class="pp" style="--d:0"><a href="#worthington" aria-label="Worthington Assembly">
+<rect x="112.0" y="86.0" width="6" height="14" class="cu"/><rect x="112.0" y="260.0" width="6" height="14" class="cu"/><rect x="86.0" y="112.0" width="14" height="6" class="cu"/><rect x="260.0" y="112.0" width="14" height="6" class="cu"/><rect x="125.0" y="86.0" width="6" height="14" class="cu"/><rect x="125.0" y="260.0" width="6" height="14" class="cu"/><rect x="86.0" y="125.0" width="14" height="6" class="cu"/><rect x="260.0" y="125.0" width="14" height="6" class="cu"/><rect x="138.0" y="86.0" width="6" height="14" class="cu"/><rect x="138.0" y="260.0" width="6" height="14" class="cu"/><rect x="86.0" y="138.0" width="14" height="6" class="cu"/><rect x="260.0" y="138.0" width="14" height="6" class="cu"/><rect x="151.0" y="86.0" width="6" height="14" class="cu"/><rect x="151.0" y="260.0" width="6" height="14" class="cu"/><rect x="86.0" y="151.0" width="14" height="6" class="cu"/><rect x="260.0" y="151.0" width="14" height="6" class="cu"/><rect x="164.0" y="86.0" width="6" height="14" class="cu"/><rect x="164.0" y="260.0" width="6" height="14" class="cu"/><rect x="86.0" y="164.0" width="14" height="6" class="cu"/><rect x="260.0" y="164.0" width="14" height="6" class="cu"/><rect x="177.0" y="86.0" width="6" height="14" class="cu"/><rect x="177.0" y="260.0" width="6" height="14" class="cu"/><rect x="86.0" y="177.0" width="14" height="6" class="cu"/><rect x="260.0" y="177.0" width="14" height="6" class="cu"/><rect x="190.0" y="86.0" width="6" height="14" class="cu"/><rect x="190.0" y="260.0" width="6" height="14" class="cu"/><rect x="86.0" y="190.0" width="14" height="6" class="cu"/><rect x="260.0" y="190.0" width="14" height="6" class="cu"/><rect x="203.0" y="86.0" width="6" height="14" class="cu"/><rect x="203.0" y="260.0" width="6" height="14" class="cu"/><rect x="86.0" y="203.0" width="14" height="6" class="cu"/><rect x="260.0" y="203.0" width="14" height="6" class="cu"/><rect x="216.0" y="86.0" width="6" height="14" class="cu"/><rect x="216.0" y="260.0" width="6" height="14" class="cu"/><rect x="86.0" y="216.0" width="14" height="6" class="cu"/><rect x="260.0" y="216.0" width="14" height="6" class="cu"/><rect x="229.0" y="86.0" width="6" height="14" class="cu"/><rect x="229.0" y="260.0" width="6" height="14" class="cu"/><rect x="86.0" y="229.0" width="14" height="6" class="cu"/><rect x="260.0" y="229.0" width="14" height="6" class="cu"/><rect x="242.0" y="86.0" width="6" height="14" class="cu"/><rect x="242.0" y="260.0" width="6" height="14" class="cu"/><rect x="86.0" y="242.0" width="14" height="6" class="cu"/><rect x="260.0" y="242.0" width="14" height="6" class="cu"/><rect x="100" y="100" width="160" height="160" rx="5" fill="url(#ic)"/><circle cx="114" cy="114" r="4" fill="#4a5058"/>
+<text x="180" y="174" class="ct" font-size="15">WORTHINGTON</text><text x="180" y="194" class="ct" font-size="15">ASSEMBLY</text><text x="180" y="222" class="cy">CTO · 2011</text></a>
+<text x="100" y="74" class="sk">U1</text></g>
+<g class="pp" style="--d:1"><a href="#circuithub" aria-label="CircuitHub">
+<rect x="341.0" y="96.0" width="6" height="8" class="cu"/><rect x="341.0" y="216.0" width="6" height="8" class="cu"/><rect x="322.0" y="115.0" width="8" height="6" class="cu"/><rect x="442.0" y="115.0" width="8" height="6" class="cu"/><rect x="355.0" y="96.0" width="6" height="8" class="cu"/><rect x="355.0" y="216.0" width="6" height="8" class="cu"/><rect x="322.0" y="129.0" width="8" height="6" class="cu"/><rect x="442.0" y="129.0" width="8" height="6" class="cu"/><rect x="369.0" y="96.0" width="6" height="8" class="cu"/><rect x="369.0" y="216.0" width="6" height="8" class="cu"/><rect x="322.0" y="143.0" width="8" height="6" class="cu"/><rect x="442.0" y="143.0" width="8" height="6" class="cu"/><rect x="383.0" y="96.0" width="6" height="8" class="cu"/><rect x="383.0" y="216.0" width="6" height="8" class="cu"/><rect x="322.0" y="157.0" width="8" height="6" class="cu"/><rect x="442.0" y="157.0" width="8" height="6" class="cu"/><rect x="397.0" y="96.0" width="6" height="8" class="cu"/><rect x="397.0" y="216.0" width="6" height="8" class="cu"/><rect x="322.0" y="171.0" width="8" height="6" class="cu"/><rect x="442.0" y="171.0" width="8" height="6" class="cu"/><rect x="411.0" y="96.0" width="6" height="8" class="cu"/><rect x="411.0" y="216.0" width="6" height="8" class="cu"/><rect x="322.0" y="185.0" width="8" height="6" class="cu"/><rect x="442.0" y="185.0" width="8" height="6" class="cu"/><rect x="425.0" y="96.0" width="6" height="8" class="cu"/><rect x="425.0" y="216.0" width="6" height="8" class="cu"/><rect x="322.0" y="199.0" width="8" height="6" class="cu"/><rect x="442.0" y="199.0" width="8" height="6" class="cu"/><rect x="330" y="104" width="112" height="112" rx="4" fill="url(#ic)"/>
+<text x="386" y="160" class="ct" font-size="13">CIRCUITHUB</text><text x="386" y="184" class="cy">VP PROD · 2014</text></a>
+<text x="330" y="84" class="sk">U2</text></g>
+<g class="pp" style="--d:2"><a href="#opendfx" aria-label="OpenDFX">
+<g transform="translate(502 104) scale(1.05)"><path d="M46,26 A24,24 0 0 0 46,74 Z M54,26 A24,24 0 0 1 54,74 Z" class="cu"/><path d="M44,17 A33,33 0 0 0 44,83 V79 A29,29 0 0 1 44,21 Z M56,17 A33,33 0 0 1 56,83 V79 A29,29 0 0 0 56,21 Z" fill="#f2f2ef"/></g>
+<text x="555" y="226" class="sk" text-anchor="middle">OPENDFX</text></a>
+<text x="516" y="98" class="sk">JP1</text></g>
+<g class="pp" style="--d:3"><a href="#check-it-again" aria-label="Check It Again">
+<rect x="324" y="252" width="20" height="14" class="cu"/><rect x="430" y="252" width="20" height="14" class="cu"/><rect x="324" y="344" width="20" height="14" class="cu"/><rect x="430" y="344" width="20" height="14" class="cu"/>
+<rect x="336" y="246" width="102" height="118" rx="6" fill="url(#ic)"/><circle cx="387" cy="305" r="34" fill="#2c3137" stroke="#4a5058" stroke-width="2"/>
+<path d="M370 306 l12 12 l22 -26" fill="none" stroke="#d9b44a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></a>
+<text x="387" y="390" class="sk" text-anchor="middle">CHECK IT AGAIN</text><text x="336" y="238" class="sk">SW1</text></g>
+<g class="pp" style="--d:4"><a href="#podcast" aria-label="Pick, Place, Podcast">
+<rect x="500" y="250" width="122" height="96" rx="3" fill="#aab1b8"/><rect x="500" y="250" width="122" height="96" rx="3" fill="none" stroke="#e8eaed" stroke-opacity=".6"/>
+<rect x="512" y="268" width="110" height="60" rx="8" fill="#1d2125"/><rect x="530" y="290" width="92" height="16" rx="4" fill="#3b4148"/>
+<g fill="#d9b44a"><rect x="536" y="294" width="6" height="8"/><rect x="548" y="294" width="6" height="8"/><rect x="560" y="294" width="6" height="8"/><rect x="572" y="294" width="6" height="8"/><rect x="584" y="294" width="6" height="8"/><rect x="596" y="294" width="6" height="8"/></g></a>
+<text x="500" y="366" class="sk">J1 PODCAST</text></g>
+<g class="pp" style="--d:2"><g><rect x="80" y="316" width="7" height="12" class="cu"/><rect x="99" y="316" width="7" height="12" class="cu"/><rect x="86" y="317" width="14" height="10" fill="#1b1e22"/></g><g><rect x="114" y="340" width="7" height="12" class="cu"/><rect x="133" y="340" width="7" height="12" class="cu"/><rect x="120" y="341" width="14" height="10" fill="#c9b48a"/></g><g><rect x="148" y="316" width="7" height="12" class="cu"/><rect x="167" y="316" width="7" height="12" class="cu"/><rect x="154" y="317" width="14" height="10" fill="#c9b48a"/></g><g><rect x="182" y="340" width="7" height="12" class="cu"/><rect x="201" y="340" width="7" height="12" class="cu"/><rect x="188" y="341" width="14" height="10" fill="#1b1e22"/></g><g><rect x="216" y="316" width="7" height="12" class="cu"/><rect x="235" y="316" width="7" height="12" class="cu"/><rect x="222" y="317" width="14" height="10" fill="#c9b48a"/></g><g><rect x="250" y="340" width="7" height="12" class="cu"/><rect x="269" y="340" width="7" height="12" class="cu"/><rect x="256" y="341" width="14" height="10" fill="#c9b48a"/></g><g><rect x="470" y="92" width="12" height="7" class="cu"/><rect x="470" y="111" width="12" height="7" class="cu"/><rect x="471" y="98" width="10" height="14" fill="#c9b48a"/></g><g><rect x="488" y="92" width="12" height="7" class="cu"/><rect x="488" y="111" width="12" height="7" class="cu"/><rect x="489" y="98" width="10" height="14" fill="#1b1e22"/></g><g><rect x="300" y="120" width="12" height="7" class="cu"/><rect x="300" y="139" width="12" height="7" class="cu"/><rect x="301" y="126" width="10" height="14" fill="#c9b48a"/></g></g>
+<text x="80" y="300" class="sk sm">C1–C6</text>
+<text x="40" y="404" class="sk sm" dx="30">E. CHRIS DENNEY · REV 2026</text>
+</svg><figcaption>Every part on this board is something I work on. Tap one to jump to it.</figcaption>
+</figure>
+</div>
+<div class="wrap stats">
+<div><b>25+ years</b><span>in electronics manufacturing</span></div>
+<div><b>Thousands</b><span>of unique designs reviewed every year</span></div>
+<div><b>192</b><span>design recommendations in OpenDFX</span></div>
+</div>
+</header>
+
+<section class="band" id="work"><div class="wrap">
+<h2>Things I make</h2>
+<p style="margin-top:14px;color:var(--soft)">Outside the factory floor, I build things that share what I know, and a few that I simply wanted to exist.</p>
+<div class="make">
+
+<article class="card" id="opendfx">
+<div class="art a1"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M46,26 A24,24 0 0 0 46,74 Z M54,26 A24,24 0 0 1 54,74 Z" fill="#d9b44a"/><path d="M44,17 A33,33 0 0 0 44,83 V79 A29,29 0 0 1 44,21 Z M56,17 A33,33 0 0 1 56,83 V79 A29,29 0 0 0 56,21 Z" fill="#f2f2ef"/></svg></div>
+<div class="body">
+<div class="kind">Open-source book · 2026</div>
+<h3>OpenDFX for Printed Circuit Boards</h3>
+<p>A free book of practical advice for designing boards that are easy to make, assemble and test. It's written for engineers, and for the AI tools that now help them design.</p>
+<ul>
+<li>192 recommendations, each with what to do, why, and what goes wrong if you don't</li>
+<li>Permanent IDs such as <span class="id">PCB-DFA-007</span> you can cite in a design review</li>
+<li>Drawings made to scale, plus PDF, EPUB and an Agent Skill for AI tools</li>
+</ul>
+<p style="color:var(--soft);font-size:15px">It grew out of “Your Manufacturer Is Stupid,” a series I started on this site in 2019 about the mistakes I kept seeing.</p>
+<div class="go"><a href="https://opendfx.org">Read it at opendfx.org</a><a href="https://github.com/OpenDFX/OpenDFX">GitHub</a></div>
+</div></article>
+
+<article class="card" id="podcast">
+<div class="art a2"><svg viewBox="0 0 160 100" aria-hidden="true"><g fill="#d9b44a">
+<rect x="6" y="40" width="8" height="20" rx="4"/><rect x="22" y="28" width="8" height="44" rx="4"/><rect x="38" y="14" width="8" height="72" rx="4"/><rect x="54" y="32" width="8" height="36" rx="4"/><rect x="70" y="6" width="8" height="88" rx="4"/><rect x="86" y="24" width="8" height="52" rx="4"/><rect x="102" y="36" width="8" height="28" rx="4"/><rect x="118" y="18" width="8" height="64" rx="4"/><rect x="134" y="34" width="8" height="32" rx="4"/><rect x="150" y="42" width="8" height="16" rx="4"/></g></svg></div>
+<div class="body">
+<div class="kind">Podcast · since 2020</div>
+<h3>Pick, Place, Podcast</h3>
+<p>A show from CircuitHub and Worthington Assembly about everything it takes to get a circuit board into the world: design, parts, assembly, test, and the people who do the work.</p>
+<p>I started it to share what we learn on the factory floor with the engineers who send us their designs.</p>
+<div class="go"><a href="https://www.pickplacepodcast.com/episodes">Listen to episodes</a><a href="https://open.spotify.com/show/5Il6aLeIcDGJYJXk1O3wNg">Spotify</a></div>
+</div></article>
+
+<article class="card" id="check-it-again">
+<div class="art a3"><svg viewBox="0 0 120 100" aria-hidden="true"><rect x="10" y="8" width="100" height="84" rx="14" fill="#1e7a3e"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M26 32 l6 6 l12 -13" stroke="#d9b44a" stroke-width="6"/><path d="M26 58 l6 6 l12 -13" stroke="#d9b44a" stroke-width="6"/></g>
+<g fill="#f2f2ef"><rect x="54" y="28" width="42" height="7" rx="3.5"/><rect x="54" y="54" width="34" height="7" rx="3.5"/><rect x="26" y="76" width="14" height="7" rx="3.5" opacity=".5"/><rect x="54" y="76" width="38" height="7" rx="3.5" opacity=".5"/></g></svg></div>
+<div class="body">
+<div class="kind">App for iPhone, iPad and Mac</div>
+<h3>Check It Again</h3>
+<p>A dead-simple app for reusable checklists: pack your bag, prep for a meeting, run your weekly review. Check everything off, then do it all again next time.</p>
+<ul>
+<li>No subscription, no account, no ads and no tracking</li>
+<li>Syncs privately across your Apple devices through iCloud</li>
+<li>$2.99, once</li>
+</ul>
+<div class="go"><a href="https://apps.apple.com/us/app/id6760605393">Get it on the App Store</a></div>
+</div></article>
+</div>
+</div></section>
+
+<section class="band" id="history" style="padding-top:0"><div class="wrap">
+<h2>Build history</h2>
+<p style="margin-top:14px;color:var(--soft)">I've worked at almost every station a board passes through, from the test bench to the purchase order for the machines.</p>
+<div class="hist">
+
+<div class="job now" id="worthington"><div class="when">2011 – now</div><div>
+<h3>Worthington Assembly<span class="nowb">Now</span><small>Chief Technology Officer · South Deerfield, MA</small></h3>
+<p>I joined a family business of about twelve people and helped turn it into an automated assembly factory, while keeping the close-knit culture that made it worth joining. As CTO I'm responsible for the equipment and technology that turn parts into finished products. I've evaluated and bought nearly every machine we own, and built two fully automated SMT lines and our semi-automated selective soldering lines.</p>
+<ul class="chips" aria-label="Equipment I've chosen and set up"><li>Stencil printers</li><li>Solder paste inspection</li><li>Pick-and-place</li><li>Reflow ovens</li><li>AOI</li><li>Selective soldering</li><li>Depaneling</li><li>Conveyors</li></ul>
+</div></div>
+
+<div class="job now" id="circuithub"><div class="when">2014 – now</div><div>
+<h3>CircuitHub<span class="nowb">Now</span><small>VP of Production</small></h3>
+<p>When CircuitHub contacted us in 2014, I convinced our leadership the partnership was worth doing. Today I run production for CircuitHub's quick-turn assembly service, where we review and build thousands of unique designs every year.</p>
+</div></div>
+
+<div class="job"><div class="when">Before 2011</div><div>
+<h3>Matrix Sales<small>Independent sales representative</small></h3>
+<p>I visited manufacturers across New England and helped them become more efficient and more profitable. Before that, I spent a short time at Accutron.</p>
+</div></div>
+
+<div class="job"><div class="when">After college</div><div>
+<h3>Yestech, later Nordson<small>Field applications engineer</small></h3>
+<p>I traveled the United States and Canada installing, training and selling automated optical inspection and X-ray equipment. I helped write the training materials, improved the machines' software, and found uses for the equipment that opened new markets.</p>
+</div></div>
+
+<div class="job"><div class="when">From age 16</div><div>
+<h3>AppliCAD<small>Test, assembly and automation · through high school and college</small></h3>
+<p>My first job, at a small contract manufacturer. I worked in test, board assembly and on the automated machines, and became the in-house expert on automated inspection. I earned my degree in electronics engineering from DeVry University while I worked there.</p>
+</div></div>
+</div>
+</div></section>
+
+<section class="band how"><div class="wrap">
+<h2>How I work</h2>
+<div>
+<p><strong>The team comes first.</strong> The best thing I get to do is build an incredible team, and give people a chance at work they might not get anywhere else.</p>
+<p>We hire and promote people who work hard and care about doing great work. That counts for more with us than a diploma.</p>
+<p style="margin:0">And I care about the details. A board that's built right, an app that does one thing well, a book you can trust: beauty and craftsmanship matter more to me than volume.</p>
+</div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+<div><h2>Let's talk boards</h2>
+<p style="margin-top:14px;color:var(--soft)">For podcast ideas and guests, write to <span class="mono">contact@pickplacepodcast.com</span>.</p></div>
+<div class="btns"><a class="btn p" href="https://www.linkedin.com/in/echrisdenney/">Connect on LinkedIn</a><a class="btn s" href="https://www.worthingtonassembly.com/">Worthington Assembly</a><a class="btn s" href="https://circuithub.com/">CircuitHub</a></div>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Chris Denney</span><span>Set in Atkinson Hyperlegible, like OpenDFX.</span></div></footer>
+</body>
+</html>
