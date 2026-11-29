@@ -36,6 +36,8 @@ p{margin:0 0 1em;max-width:66ch}
 .mono{font-family:'Atkinson Hyperlegible Mono',ui-monospace,Menlo,monospace}
 
 /* nav */
+.skip{position:absolute;left:12px;top:-60px;z-index:10;background:#fff;color:#1d2125;padding:10px 16px;border-radius:8px;font-weight:700;text-decoration:none}.skip:focus{top:12px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 nav{background:var(--char);color:#e8eaed;border-bottom:1px solid #353a41}
 nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:12px max(5vw,16px)}
 nav .me{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700;font-size:18px;margin-right:auto;min-height:44px}
@@ -56,7 +58,7 @@ nav .links a:hover{color:#fff}
 .dot{flex:none;width:10px;height:10px;border-radius:2px;background:#d9b44a;transform:translateY(-1px)}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
 .btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:8px;font-weight:700;text-decoration:none;font-size:16px}
-.btn.p{background:#2f9a55;color:#fff}.btn.p:hover{background:#38ad61}
+.btn.p{background:#1e7a3e;color:#fff}.btn.p:hover{background:#176632}
 .btn.s{border:1.5px solid #5b636c;color:#e8eaed}.btn.s:hover{border-color:#aab1b8}
 .board svg{width:100%;height:auto;display:block;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35))}
 .board .cu{fill:#d9b44a}
@@ -123,6 +125,7 @@ footer .wrap{padding:22px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 24px
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <nav aria-label="Main"><div class="wrap">
 <a class="me" href="#top"><svg width="30" height="30" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="16" fill="#1e7a3e"/><path d="M46,26 A24,24 0 0 0 46,74 Z M54,26 A24,24 0 0 1 54,74 Z" fill="#d9b44a"/></svg>Chris Denney</a>
 <div class="links"><a href="#work">Work</a><a href="#opendfx">OpenDFX</a><a href="#podcast">Podcast</a><a href="#check-it-again">App</a><a href="#history">History</a><a href="#contact">Contact</a></div>
@@ -142,8 +145,7 @@ footer .wrap{padding:22px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 24px
 <div class="btns"><a class="btn p" href="#work">See what I make</a><a class="btn s" href="https://www.linkedin.com/in/echrisdenney/">LinkedIn</a></div>
 </div>
 <figure class="board" style="margin:0">
-<svg viewBox="0 0 640 430" role="img" aria-labelledby="bt">
-<title id="bt">A drawing of a circuit board. Each part on it is something Chris works on: Worthington Assembly, CircuitHub, the OpenDFX book, the Pick, Place, Podcast and the Check It Again app.</title>
+<svg viewBox="0 0 640 430" aria-hidden="true" focusable="false">
 <defs><linearGradient id="mask" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#26904c"/><stop offset=".55" stop-color="#1e7a3e"/><stop offset="1" stop-color="#176632"/></linearGradient>
 <linearGradient id="ic" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#353a41"/><stop offset="1" stop-color="#1d2125"/></linearGradient></defs>
 <rect x="18" y="24" width="612" height="400" rx="18" fill="#000" opacity=".35"/>
@@ -152,24 +154,24 @@ footer .wrap{padding:22px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 24px
 <g class="tr"><path d="M180 92 V54 H400 V92"/><path d="M262 140 H316"/><path d="M262 200 H300 V300 H316"/><path d="M454 150 H478 V190 H560 V226"/><path d="M385 220 V238"/><path d="M180 270 V330 H90"/><path d="M440 300 H470 V280 H504"/><path d="M120 92 V40 H600 V130"/><path d="M96 180 H52 V360 H300"/><path d="M560 160 V120"/></g>
 <g class="hole"><circle cx="40" cy="42" r="12"/><circle cx="592" cy="42" r="12"/><circle cx="40" cy="382" r="12"/><circle cx="592" cy="382" r="12"/></g>
 <g><circle cx="76" cy="62" r="9" fill="#176632"/><circle cx="76" cy="62" r="4" class="cu"/><circle cx="560" cy="386" r="9" fill="#176632"/><circle cx="560" cy="386" r="4" class="cu"/></g>
-<g class="pp" style="--d:0"><a href="#worthington" aria-label="Worthington Assembly">
+<g class="pp" style="--d:0"><a tabindex="-1" href="#worthington" aria-label="Worthington Assembly">
 <rect x="112.0" y="86.0" width="6" height="14" class="cu"/><rect x="112.0" y="260.0" width="6" height="14" class="cu"/><rect x="86.0" y="112.0" width="14" height="6" class="cu"/><rect x="260.0" y="112.0" width="14" height="6" class="cu"/><rect x="125.0" y="86.0" width="6" height="14" class="cu"/><rect x="125.0" y="260.0" width="6" height="14" class="cu"/><rect x="86.0" y="125.0" width="14" height="6" class="cu"/><rect x="260.0" y="125.0" width="14" height="6" class="cu"/><rect x="138.0" y="86.0" width="6" height="14" class="cu"/><rect x="138.0" y="260.0" width="6" height="14" class="cu"/><rect x="86.0" y="138.0" width="14" height="6" class="cu"/><rect x="260.0" y="138.0" width="14" height="6" class="cu"/><rect x="151.0" y="86.0" width="6" height="14" class="cu"/><rect x="151.0" y="260.0" width="6" height="14" class="cu"/><rect x="86.0" y="151.0" width="14" height="6" class="cu"/><rect x="260.0" y="151.0" width="14" height="6" class="cu"/><rect x="164.0" y="86.0" width="6" height="14" class="cu"/><rect x="164.0" y="260.0" width="6" height="14" class="cu"/><rect x="86.0" y="164.0" width="14" height="6" class="cu"/><rect x="260.0" y="164.0" width="14" height="6" class="cu"/><rect x="177.0" y="86.0" width="6" height="14" class="cu"/><rect x="177.0" y="260.0" width="6" height="14" class="cu"/><rect x="86.0" y="177.0" width="14" height="6" class="cu"/><rect x="260.0" y="177.0" width="14" height="6" class="cu"/><rect x="190.0" y="86.0" width="6" height="14" class="cu"/><rect x="190.0" y="260.0" width="6" height="14" class="cu"/><rect x="86.0" y="190.0" width="14" height="6" class="cu"/><rect x="260.0" y="190.0" width="14" height="6" class="cu"/><rect x="203.0" y="86.0" width="6" height="14" class="cu"/><rect x="203.0" y="260.0" width="6" height="14" class="cu"/><rect x="86.0" y="203.0" width="14" height="6" class="cu"/><rect x="260.0" y="203.0" width="14" height="6" class="cu"/><rect x="216.0" y="86.0" width="6" height="14" class="cu"/><rect x="216.0" y="260.0" width="6" height="14" class="cu"/><rect x="86.0" y="216.0" width="14" height="6" class="cu"/><rect x="260.0" y="216.0" width="14" height="6" class="cu"/><rect x="229.0" y="86.0" width="6" height="14" class="cu"/><rect x="229.0" y="260.0" width="6" height="14" class="cu"/><rect x="86.0" y="229.0" width="14" height="6" class="cu"/><rect x="260.0" y="229.0" width="14" height="6" class="cu"/><rect x="242.0" y="86.0" width="6" height="14" class="cu"/><rect x="242.0" y="260.0" width="6" height="14" class="cu"/><rect x="86.0" y="242.0" width="14" height="6" class="cu"/><rect x="260.0" y="242.0" width="14" height="6" class="cu"/><rect x="100" y="100" width="160" height="160" rx="5" fill="url(#ic)"/><circle cx="114" cy="114" r="4" fill="#4a5058"/>
 <text x="180" y="174" class="ct" font-size="15">WORTHINGTON</text><text x="180" y="194" class="ct" font-size="15">ASSEMBLY</text><text x="180" y="222" class="cy">CTO · 2011</text></a>
 <text x="100" y="74" class="sk">U1</text></g>
-<g class="pp" style="--d:1"><a href="#circuithub" aria-label="CircuitHub">
+<g class="pp" style="--d:1"><a tabindex="-1" href="#circuithub" aria-label="CircuitHub">
 <rect x="341.0" y="96.0" width="6" height="8" class="cu"/><rect x="341.0" y="216.0" width="6" height="8" class="cu"/><rect x="322.0" y="115.0" width="8" height="6" class="cu"/><rect x="442.0" y="115.0" width="8" height="6" class="cu"/><rect x="355.0" y="96.0" width="6" height="8" class="cu"/><rect x="355.0" y="216.0" width="6" height="8" class="cu"/><rect x="322.0" y="129.0" width="8" height="6" class="cu"/><rect x="442.0" y="129.0" width="8" height="6" class="cu"/><rect x="369.0" y="96.0" width="6" height="8" class="cu"/><rect x="369.0" y="216.0" width="6" height="8" class="cu"/><rect x="322.0" y="143.0" width="8" height="6" class="cu"/><rect x="442.0" y="143.0" width="8" height="6" class="cu"/><rect x="383.0" y="96.0" width="6" height="8" class="cu"/><rect x="383.0" y="216.0" width="6" height="8" class="cu"/><rect x="322.0" y="157.0" width="8" height="6" class="cu"/><rect x="442.0" y="157.0" width="8" height="6" class="cu"/><rect x="397.0" y="96.0" width="6" height="8" class="cu"/><rect x="397.0" y="216.0" width="6" height="8" class="cu"/><rect x="322.0" y="171.0" width="8" height="6" class="cu"/><rect x="442.0" y="171.0" width="8" height="6" class="cu"/><rect x="411.0" y="96.0" width="6" height="8" class="cu"/><rect x="411.0" y="216.0" width="6" height="8" class="cu"/><rect x="322.0" y="185.0" width="8" height="6" class="cu"/><rect x="442.0" y="185.0" width="8" height="6" class="cu"/><rect x="425.0" y="96.0" width="6" height="8" class="cu"/><rect x="425.0" y="216.0" width="6" height="8" class="cu"/><rect x="322.0" y="199.0" width="8" height="6" class="cu"/><rect x="442.0" y="199.0" width="8" height="6" class="cu"/><rect x="330" y="104" width="112" height="112" rx="4" fill="url(#ic)"/>
 <text x="386" y="160" class="ct" font-size="13">CIRCUITHUB</text><text x="386" y="184" class="cy">VP PROD · 2014</text></a>
 <text x="330" y="84" class="sk">U2</text></g>
-<g class="pp" style="--d:2"><a href="#opendfx" aria-label="OpenDFX">
+<g class="pp" style="--d:2"><a tabindex="-1" href="#opendfx" aria-label="OpenDFX">
 <g transform="translate(502 104) scale(1.05)"><path d="M46,26 A24,24 0 0 0 46,74 Z M54,26 A24,24 0 0 1 54,74 Z" class="cu"/><path d="M44,17 A33,33 0 0 0 44,83 V79 A29,29 0 0 1 44,21 Z M56,17 A33,33 0 0 1 56,83 V79 A29,29 0 0 0 56,21 Z" fill="#f2f2ef"/></g>
 <text x="555" y="226" class="sk" text-anchor="middle">OPENDFX</text></a>
 <text x="516" y="98" class="sk">JP1</text></g>
-<g class="pp" style="--d:3"><a href="#check-it-again" aria-label="Check It Again">
+<g class="pp" style="--d:3"><a tabindex="-1" href="#check-it-again" aria-label="Check It Again">
 <rect x="324" y="252" width="20" height="14" class="cu"/><rect x="430" y="252" width="20" height="14" class="cu"/><rect x="324" y="344" width="20" height="14" class="cu"/><rect x="430" y="344" width="20" height="14" class="cu"/>
 <rect x="336" y="246" width="102" height="118" rx="6" fill="url(#ic)"/><circle cx="387" cy="305" r="34" fill="#2c3137" stroke="#4a5058" stroke-width="2"/>
 <path d="M370 306 l12 12 l22 -26" fill="none" stroke="#d9b44a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></a>
 <text x="387" y="390" class="sk" text-anchor="middle">CHECK IT AGAIN</text><text x="336" y="238" class="sk">SW1</text></g>
-<g class="pp" style="--d:4"><a href="#podcast" aria-label="Pick, Place, Podcast">
+<g class="pp" style="--d:4"><a tabindex="-1" href="#podcast" aria-label="Pick, Place, Podcast">
 <rect x="500" y="250" width="122" height="96" rx="3" fill="#aab1b8"/><rect x="500" y="250" width="122" height="96" rx="3" fill="none" stroke="#e8eaed" stroke-opacity=".6"/>
 <rect x="512" y="268" width="110" height="60" rx="8" fill="#1d2125"/><rect x="530" y="290" width="92" height="16" rx="4" fill="#3b4148"/>
 <g fill="#d9b44a"><rect x="536" y="294" width="6" height="8"/><rect x="548" y="294" width="6" height="8"/><rect x="560" y="294" width="6" height="8"/><rect x="572" y="294" width="6" height="8"/><rect x="584" y="294" width="6" height="8"/><rect x="596" y="294" width="6" height="8"/></g></a>
@@ -187,6 +189,7 @@ footer .wrap{padding:22px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 24px
 </div>
 </header>
 
+<main id="main">
 <section class="band" id="work"><div class="wrap">
 <h2>Things I make</h2>
 <p style="margin-top:14px;color:var(--soft)">Outside the factory floor, I build things that share what I know, and a few that I simply wanted to exist.</p>
@@ -244,13 +247,13 @@ footer .wrap{padding:22px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 24px
 <div class="hist">
 
 <div class="job now" id="worthington"><div class="when">2011 – now</div><div>
-<h3>Worthington Assembly<span class="nowb">Now</span><small>Chief Technology Officer · South Deerfield, MA</small></h3>
+<h3>Worthington Assembly<span class="nowb"><span class="vh">, </span>Now<span class="vh">, </span></span><small>Chief Technology Officer · South Deerfield, MA</small></h3>
 <p>I joined a small business of about twelve people and helped turn it into an automated factory, while keeping the close-knit culture that made it worth joining. As CTO I'm responsible for the equipment, technology and people that turn parts into finished products. I've evaluated and bought nearly every machine we own, and built two fully automated SMT lines and our semi-automated selective soldering lines.</p>
 <ul class="chips" aria-label="Equipment I've chosen and set up"><li>Stencil printers</li><li>Solder paste inspection</li><li>Pick-and-place</li><li>Reflow ovens</li><li>AOI</li><li>Selective soldering</li><li>Depaneling</li><li>Conveyors</li></ul>
 </div></div>
 
 <div class="job now" id="circuithub"><div class="when">2014 – now</div><div>
-<h3>CircuitHub<span class="nowb">Now</span><small>VP of Production</small></h3>
+<h3>CircuitHub<span class="nowb"><span class="vh">, </span>Now<span class="vh">, </span></span><small>VP of Production</small></h3>
 <p>When CircuitHub contacted us in 2014, I convinced our leadership that the partnership was worth doing. Today I help CircuitHub with production-scale orders, where we review and build thousands of unique designs every year.</p>
 </div></div>
 
@@ -285,6 +288,8 @@ footer .wrap{padding:22px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 24px
 <p style="margin-top:14px;color:var(--soft)">For podcast ideas and guests, write to <span class="mono">contact@pickplacepodcast.com</span>. I'd love to be on your show too!</p></div>
 <div class="btns"><a class="btn p" href="https://www.linkedin.com/in/echrisdenney/">Connect on LinkedIn</a><a class="btn s" href="https://www.worthingtonassembly.com/">Worthington Assembly</a><a class="btn s" href="https://circuithub.com/">CircuitHub</a></div>
 </div></section>
+
+</main>
 
 <footer><div class="wrap"><span>© 2026 Chris Denney</span><span>Set in Atkinson Hyperlegible, like OpenDFX.</span></div></footer>
 </body>
