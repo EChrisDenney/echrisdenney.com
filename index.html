@@ -69,7 +69,7 @@ nav .links a:hover{color:#fff}
 .board .sk{fill:#f2f2ef;font:600 14px 'Atkinson Hyperlegible Mono',monospace;letter-spacing:.05em}
 .board .sk.sm{font-size:11px;opacity:.85}
 .board a{cursor:pointer}
-.board a:hover rect[fill^="url"],.board a:focus rect[fill^="url"]{stroke:#d9b44a;stroke-width:2}
+.board a:hover rect[fill^="url"],.board a:focus rect[fill^="url"],.board a:hover .hl,.board a:focus .hl{stroke:#d9b44a;stroke-width:2;stroke-opacity:1}
 .board figcaption{color:#aab1b8;font-size:14px;margin-top:12px;text-align:center}
 .pp{animation:place .55s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(var(--d)*.12s + .2s)}
 @keyframes place{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:none}}
@@ -163,7 +163,7 @@ footer .wrap{padding:22px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 24px
 <text x="386" y="160" class="ct" font-size="13">CIRCUITHUB</text><text x="386" y="184" class="cy">VP PROD · 2014</text></a>
 <text x="330" y="84" class="sk">U2</text></g>
 <g class="pp" style="--d:2"><a tabindex="-1" href="#opendfx" aria-label="OpenDFX">
-<g transform="translate(502 104) scale(1.05)"><path d="M46,26 A24,24 0 0 0 46,74 Z M54,26 A24,24 0 0 1 54,74 Z" class="cu"/><path d="M44,17 A33,33 0 0 0 44,83 V79 A29,29 0 0 1 44,21 Z M56,17 A33,33 0 0 1 56,83 V79 A29,29 0 0 0 56,21 Z" fill="#f2f2ef"/></g>
+<circle class="hl" cx="554.5" cy="156.5" r="40" fill="none" stroke="none" pointer-events="all"/><g transform="translate(502 104) scale(1.05)"><path d="M46,26 A24,24 0 0 0 46,74 Z M54,26 A24,24 0 0 1 54,74 Z" class="cu"/><path d="M44,17 A33,33 0 0 0 44,83 V79 A29,29 0 0 1 44,21 Z M56,17 A33,33 0 0 1 56,83 V79 A29,29 0 0 0 56,21 Z" fill="#f2f2ef"/></g>
 <text x="555" y="226" class="sk" text-anchor="middle">OPENDFX</text></a>
 <text x="516" y="98" class="sk">JP1</text></g>
 <g class="pp" style="--d:3"><a tabindex="-1" href="#check-it-again" aria-label="Check It Again">
@@ -172,7 +172,7 @@ footer .wrap{padding:22px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 24px
 <path d="M370 306 l12 12 l22 -26" fill="none" stroke="#d9b44a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></a>
 <text x="387" y="390" class="sk" text-anchor="middle">CHECK IT AGAIN</text><text x="336" y="238" class="sk">SW1</text></g>
 <g class="pp" style="--d:4"><a tabindex="-1" href="#podcast" aria-label="Pick, Place, Podcast">
-<rect x="500" y="250" width="122" height="96" rx="3" fill="#aab1b8"/><rect x="500" y="250" width="122" height="96" rx="3" fill="none" stroke="#e8eaed" stroke-opacity=".6"/>
+<rect x="500" y="250" width="122" height="96" rx="3" fill="#aab1b8"/><rect class="hl" x="500" y="250" width="122" height="96" rx="3" fill="none" stroke="#e8eaed" stroke-opacity=".6"/>
 <rect x="512" y="268" width="110" height="60" rx="8" fill="#1d2125"/><rect x="530" y="290" width="92" height="16" rx="4" fill="#3b4148"/>
 <g fill="#d9b44a"><rect x="536" y="294" width="6" height="8"/><rect x="548" y="294" width="6" height="8"/><rect x="560" y="294" width="6" height="8"/><rect x="572" y="294" width="6" height="8"/><rect x="584" y="294" width="6" height="8"/><rect x="596" y="294" width="6" height="8"/></g></a>
 <text x="500" y="366" class="sk">J1 PODCAST</text></g>
