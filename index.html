@@ -87,7 +87,7 @@ nav .links a:hover{color:#fff}
 .card .kind{color:var(--soft);font-size:15px;margin-bottom:6px}
 .card h3{margin-bottom:12px}
 .card p{font-size:16px}
-.card ul{margin:0 0 18px;padding-left:20px;font-size:16px}
+.card ul{margin:0 0 18px;padding-left:20px;font-size:16px}.card ul ul{margin:4px 0 0}
 .card .go{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px 18px;font-weight:700}
 .card .go a{display:inline-flex;min-height:44px;align-items:center}
 .a1{background:#1e7a3e}.a2{background:#262a2f}.a3{background:light-dark(#eef1ec,#252a2f)}
@@ -131,12 +131,13 @@ footer .wrap{padding:22px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 24px
 <header class="hero band" id="top" style="padding-bottom:0"><div class="wrap">
 <div>
 <h1>I help get circuit boards into the world.</h1>
-<p class="lede">I've worked in electronics manufacturing since I was 16. Today I run the technology behind two factories, talk shop on a podcast, and write down what I've learned so engineers, and the AI tools that help them, can design boards that are easy to build.</p>
+<p class="lede">I've worked in electronics manufacturing since I was 16. Today I help decide the technology behind two factories, talk shop on a podcast, and write down what I've learned so engineers, and the AI tools that help them, can design boards that are easy to build.</p>
 <ul class="roles">
 <li><i class="dot"></i><div><b>CTO</b> <span>at Worthington Assembly</span></div></li>
 <li><i class="dot"></i><div><b>VP of Production</b> <span>at CircuitHub</span></div></li>
 <li><i class="dot"></i><div><b>Host</b> <span>of the Pick, Place, Podcast</span></div></li>
 <li><i class="dot"></i><div><b>Author</b> <span>of OpenDFX for Printed Circuit Boards</span></div></li>
+<li><i class="dot"></i><div><b>Creator</b> <span>of the Check It Again reusable checklist app</span></div></li>
 </ul>
 <div class="btns"><a class="btn p" href="#work">See what I make</a><a class="btn s" href="https://www.linkedin.com/in/echrisdenney/">LinkedIn</a></div>
 </div>
@@ -176,7 +177,7 @@ footer .wrap{padding:22px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 24px
 <g class="pp" style="--d:2"><g><rect x="80" y="316" width="7" height="12" class="cu"/><rect x="99" y="316" width="7" height="12" class="cu"/><rect x="86" y="317" width="14" height="10" fill="#1b1e22"/></g><g><rect x="114" y="340" width="7" height="12" class="cu"/><rect x="133" y="340" width="7" height="12" class="cu"/><rect x="120" y="341" width="14" height="10" fill="#c9b48a"/></g><g><rect x="148" y="316" width="7" height="12" class="cu"/><rect x="167" y="316" width="7" height="12" class="cu"/><rect x="154" y="317" width="14" height="10" fill="#c9b48a"/></g><g><rect x="182" y="340" width="7" height="12" class="cu"/><rect x="201" y="340" width="7" height="12" class="cu"/><rect x="188" y="341" width="14" height="10" fill="#1b1e22"/></g><g><rect x="216" y="316" width="7" height="12" class="cu"/><rect x="235" y="316" width="7" height="12" class="cu"/><rect x="222" y="317" width="14" height="10" fill="#c9b48a"/></g><g><rect x="250" y="340" width="7" height="12" class="cu"/><rect x="269" y="340" width="7" height="12" class="cu"/><rect x="256" y="341" width="14" height="10" fill="#c9b48a"/></g><g><rect x="470" y="92" width="12" height="7" class="cu"/><rect x="470" y="111" width="12" height="7" class="cu"/><rect x="471" y="98" width="10" height="14" fill="#c9b48a"/></g><g><rect x="488" y="92" width="12" height="7" class="cu"/><rect x="488" y="111" width="12" height="7" class="cu"/><rect x="489" y="98" width="10" height="14" fill="#1b1e22"/></g><g><rect x="300" y="120" width="12" height="7" class="cu"/><rect x="300" y="139" width="12" height="7" class="cu"/><rect x="301" y="126" width="10" height="14" fill="#c9b48a"/></g></g>
 <text x="80" y="300" class="sk sm">C1–C6</text>
 <text x="40" y="404" class="sk sm" dx="30">E. CHRIS DENNEY · REV 2026</text>
-</svg><figcaption>Every part on this board is something I work on. Tap one to jump to it.</figcaption>
+</svg>
 </figure>
 </div>
 <div class="wrap stats">
@@ -196,13 +197,12 @@ footer .wrap{padding:22px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 24px
 <div class="body">
 <div class="kind">Open-source book · 2026</div>
 <h3>OpenDFX for Printed Circuit Boards</h3>
-<p>A free book of practical advice for designing boards that are easy to make, assemble and test. It's written for engineers, and for the AI tools that now help them design.</p>
+<p>AI is quickly changing how PCBs get designed. I don't want to put up with AI slop PCBs, so I took 25 years of experience and wrote a free, open-source book to help humans and AI agents design beautiful, easy-to-assemble PCBs.</p>
 <ul>
-<li>192 recommendations, each with what to do, why, and what goes wrong if you don't</li>
-<li>Permanent IDs such as <span class="id">PCB-DFA-007</span> you can cite in a design review</li>
+<li>192 recommendations, each with:<ul><li>What to do</li><li>Why you should do it</li><li>What goes wrong if you don't</li></ul></li>
+<li>A permanent ID for each recommendation, such as <span class="id">PCB-DFA-007</span>, so you can cite it in a design review</li>
 <li>Drawings made to scale, plus PDF, EPUB and an Agent Skill for AI tools</li>
 </ul>
-<p style="color:var(--soft);font-size:15px">It grew out of “Your Manufacturer Is Stupid,” a series I started on this site in 2019 about the mistakes I kept seeing.</p>
 <div class="go"><a href="https://opendfx.org">Read it at opendfx.org</a><a href="https://github.com/OpenDFX/OpenDFX">GitHub</a></div>
 </div></article>
 
@@ -212,8 +212,8 @@ footer .wrap{padding:22px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 24px
 <div class="body">
 <div class="kind">Podcast · since 2020</div>
 <h3>Pick, Place, Podcast</h3>
-<p>A show from CircuitHub and Worthington Assembly about everything it takes to get a circuit board into the world: design, parts, assembly, test, and the people who do the work.</p>
-<p>I started it to share what we learn on the factory floor with the engineers who send us their designs.</p>
+<p>A show about electronics manufacturing and everything it takes to get a circuit board into the world.</p>
+<p>I share hard-learned lessons from the factory floor, interview the brightest minds in our industry, and have quite a few laughs along the way. It's funnier than you might think.</p>
 <div class="go"><a href="https://www.pickplacepodcast.com/episodes">Listen to episodes</a><a href="https://open.spotify.com/show/5Il6aLeIcDGJYJXk1O3wNg">Spotify</a></div>
 </div></article>
 
@@ -224,11 +224,13 @@ footer .wrap{padding:22px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 24px
 <div class="body">
 <div class="kind">App for iPhone, iPad and Mac</div>
 <h3>Check It Again</h3>
-<p>A dead-simple app for reusable checklists: pack your bag, prep for a meeting, run your weekly review. Check everything off, then do it all again next time.</p>
+<p>A dead-simple app for reusable checklists: pack your bag, prep for a meeting, run your weekly review. Check everything off, then clear the checked-off items so you can do it all again next time.</p>
 <ul>
 <li>No subscription, no account, no ads and no tracking</li>
 <li>Syncs privately across your Apple devices through iCloud</li>
-<li>$2.99, once</li>
+<li>Fully accessible</li>
+<li>Available in 11 languages</li>
+<li>Completely free</li>
 </ul>
 <div class="go"><a href="https://apps.apple.com/us/app/id6760605393">Get it on the App Store</a></div>
 </div></article>
@@ -237,23 +239,24 @@ footer .wrap{padding:22px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 24px
 
 <section class="band" id="history" style="padding-top:0"><div class="wrap">
 <h2>Build history</h2>
-<p style="margin-top:14px;color:var(--soft)">I've worked at almost every station a board passes through, from the test bench to the purchase order for the machines.</p>
+<p style="margin-top:14px;color:var(--soft)">I've worked in basically every part of the electronics manufacturing industry. I've researched, purchased, commissioned, programmed, run and troubleshot just about every type of electronics manufacturing equipment you can think of.</p>
+<p style="color:var(--soft)">I love doing it, and I haven't worked a day since I started. It's not work when you love it.</p>
 <div class="hist">
 
 <div class="job now" id="worthington"><div class="when">2011 – now</div><div>
 <h3>Worthington Assembly<span class="nowb">Now</span><small>Chief Technology Officer · South Deerfield, MA</small></h3>
-<p>I joined a family business of about twelve people and helped turn it into an automated assembly factory, while keeping the close-knit culture that made it worth joining. As CTO I'm responsible for the equipment and technology that turn parts into finished products. I've evaluated and bought nearly every machine we own, and built two fully automated SMT lines and our semi-automated selective soldering lines.</p>
+<p>I joined a small business of about twelve people and helped turn it into an automated factory, while keeping the close-knit culture that made it worth joining. As CTO I'm responsible for the equipment, technology and people that turn parts into finished products. I've evaluated and bought nearly every machine we own, and built two fully automated SMT lines and our semi-automated selective soldering lines.</p>
 <ul class="chips" aria-label="Equipment I've chosen and set up"><li>Stencil printers</li><li>Solder paste inspection</li><li>Pick-and-place</li><li>Reflow ovens</li><li>AOI</li><li>Selective soldering</li><li>Depaneling</li><li>Conveyors</li></ul>
 </div></div>
 
 <div class="job now" id="circuithub"><div class="when">2014 – now</div><div>
 <h3>CircuitHub<span class="nowb">Now</span><small>VP of Production</small></h3>
-<p>When CircuitHub contacted us in 2014, I convinced our leadership the partnership was worth doing. Today I run production for CircuitHub's quick-turn assembly service, where we review and build thousands of unique designs every year.</p>
+<p>When CircuitHub contacted us in 2014, I convinced our leadership that the partnership was worth doing. Today I help CircuitHub with production-scale orders, where we review and build thousands of unique designs every year.</p>
 </div></div>
 
 <div class="job"><div class="when">Before 2011</div><div>
 <h3>Matrix Sales<small>Independent sales representative</small></h3>
-<p>I visited manufacturers across New England and helped them become more efficient and more profitable. Before that, I spent a short time at Accutron.</p>
+<p>I worked with manufacturers across New England and helped them become more efficient and more profitable. I helped sell multi-million-dollar projects during a terrible economic period for the world, and for manufacturing especially.</p>
 </div></div>
 
 <div class="job"><div class="when">After college</div><div>
@@ -263,7 +266,7 @@ footer .wrap{padding:22px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 24px
 
 <div class="job"><div class="when">From age 16</div><div>
 <h3>AppliCAD<small>Test, assembly and automation · through high school and college</small></h3>
-<p>My first job, at a small contract manufacturer. I worked in test, board assembly and on the automated machines, and became the in-house expert on automated inspection. I earned my degree in electronics engineering from DeVry University while I worked there.</p>
+<p>My first job, at a small contract manufacturer. I worked in test, board assembly and on the automated machines, and became the in-house expert on automated inspection. I earned my degree in electronics engineering from DeVry University while I worked there. I still love the people there and miss them every day.</p>
 </div></div>
 </div>
 </div></section>
@@ -271,15 +274,15 @@ footer .wrap{padding:22px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 24px
 <section class="band how"><div class="wrap">
 <h2>How I work</h2>
 <div>
-<p><strong>The team comes first.</strong> The best thing I get to do is build an incredible team, and give people a chance at work they might not get anywhere else.</p>
+<p><strong>The team comes first.</strong> The best thing I get to do is <a href="https://www.youtube.com/watch?v=WjS74oGtD04" style="color:#fff">help build an incredible team</a>, and give people a chance at work they might not get anywhere else.</p>
 <p>We hire and promote people who work hard and care about doing great work. That counts for more with us than a diploma.</p>
-<p style="margin:0">And I care about the details. A board that's built right, an app that does one thing well, a book you can trust: beauty and craftsmanship matter more to me than volume.</p>
+<p style="margin:0">I sweat the details. A board that's built right, a voice you can trust, an app that does one thing well, a book you can rely on: beauty and craftsmanship matter more to me than volume.</p>
 </div>
 </div></section>
 
 <section class="band contact" id="contact"><div class="wrap">
 <div><h2>Let's talk boards</h2>
-<p style="margin-top:14px;color:var(--soft)">For podcast ideas and guests, write to <span class="mono">contact@pickplacepodcast.com</span>.</p></div>
+<p style="margin-top:14px;color:var(--soft)">For podcast ideas and guests, write to <span class="mono">contact@pickplacepodcast.com</span>. I'd love to be on your show too!</p></div>
 <div class="btns"><a class="btn p" href="https://www.linkedin.com/in/echrisdenney/">Connect on LinkedIn</a><a class="btn s" href="https://www.worthingtonassembly.com/">Worthington Assembly</a><a class="btn s" href="https://circuithub.com/">CircuitHub</a></div>
 </div></section>
 
